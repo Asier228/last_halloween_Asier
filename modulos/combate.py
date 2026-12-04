@@ -37,8 +37,8 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
     return damage
 
 def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
-    import utils
-    import jugador
+    from modulos.utils import comprobar_probabilidad
+    from modulos.jugador import usar_item
     combate={"dano_monstruo_recibido":0, "huida_exitosa": False,"dano_jugador_recibido":0,"cordura_cambio":0,
     "vida_cambio":0,"monstruo_derrotado":False,"mensaje":""}
     if accion=="huir":
@@ -47,7 +47,7 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
         else:
             from random import randint
             tirada = randint(1, 100)
-        if utils.comprobar_probabilidad(monstruo["huida"], tirada):
+        if comprobar_probabilidad(monstruo["huida"], tirada):
             combate["huida_exitosa"] = True
     elif accion=="atacar":
         if dano_jugador_manual is not None:
@@ -59,16 +59,16 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
     elif accion=="calmarse":
         combate["cordura_cambio"] = 15
     elif accion=="usar_item":
-        jugador.usar_item(jugador, objeto)
+        usar_item(jugador, objeto)
     else:
         None
     if monstruo["vida"] > 0 and combate["huida_exitosa"]==False:
         if accion=="calmarse":
             if dano_monstruo_manual is not None:
-                dano_monstruo = dano_monstruo_manual / 2
+                dano_monstruo = int(dano_monstruo_manual / 2)
                 combate["dano_monstruo_recibido"] = dano_monstruo
             else:
-                dano_monstruo = calcular_dano_monstruo(monstruo) / 2
+                dano_monstruo = int(calcular_dano_monstruo(monstruo) / 2)
                 combate["dano_monstruo_recibido"] = dano_monstruo
         else:
             if dano_monstruo_manual is not None:
