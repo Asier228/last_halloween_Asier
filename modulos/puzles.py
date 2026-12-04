@@ -41,8 +41,20 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
             limite+=1
     return resultado
 
-a=calcular_hora_reloj(9, 5) #2
-b=calcular_hora_reloj(11, 1) #12
-c=calcular_hora_reloj(12, 1) #1
-d=calcular_hora_reloj(3, 12) #3
-print(a, b, c, d)
+def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
+    diferencia=0
+    resultado=""
+    diferencia=codigo_secreto-intento
+    if intento==codigo_secreto:
+        resultado="EXACTO"
+    elif codigo_secreto>intento:
+        if diferencia<=15:
+            resultado="ARDIENDO_MAYOR"
+        else:
+            resultado="FRIO_MAYOR"
+    else:
+        if diferencia>=-15:
+            resultado="ARDIENDO_MENOR"
+        else:
+            resultado="FRIO_MENOR"
+    return resultado
