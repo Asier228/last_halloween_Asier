@@ -1,6 +1,5 @@
 from collections import Counter
 
-
 def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
     hora = (hora_actual + horas_a_sumar) % 12
     if hora == 0:
@@ -58,3 +57,7 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
         else:
             resultado="FRIO_MENOR"
     return resultado
+
+def verificar_palabra_clave(intento: str, solucion: str) -> bool:
+    coincide= intento.lower().strip() == solucion.lower().strip()
+    return coincide
