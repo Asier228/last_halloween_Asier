@@ -9,3 +9,19 @@ def crear_monstruo(tipo: str) -> dict:
     else:
         criatura= bestiario["cuervo_sombrio"]
     return criatura
+
+def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
+    from random import randint
+    damage=0
+    critico=False
+    if monstruo["debilidad"] in jugador["inventario"]:
+        damage = +10
+        critico=True
+    if dados_manuales is not None:
+        damage += dados_manuales
+    else:
+        dado1=randint(1, 6)
+        dado2=randint(1, 6)
+        damage += dado1 + dado2
+    resultado = (damage, critico)
+    return resultado
