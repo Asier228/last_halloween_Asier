@@ -61,3 +61,9 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
 def verificar_palabra_clave(intento: str, solucion: str) -> bool:
     coincide= intento.lower().strip() == solucion.lower().strip()
     return coincide
+
+def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
+    resultado = False
+    if opcion_elegida.lower().strip() in opciones_seguras:
+        resultado = True
+    return resultado
