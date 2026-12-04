@@ -25,3 +25,58 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
         damage += dado1 + dado2
     resultado = (damage, critico)
     return resultado
+
+def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
+    from random import randint
+    damage=0
+    if dado_manual is not None:
+        damage = dado_manual
+    else:
+        damage = randint(monstruo["ataque"][0], monstruo["ataque"][1])
+    damage=0
+    return damage
+
+def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
+    import utils
+    import jugador
+    combate={"dano_monstruo_recibido":0, "huida_exitosa": False,"dano_jugador_recibido":0,"cordura_cambio":0,
+    "vida_cambio":0,"monstruo_derrotado":False,"mensaje":""}
+    if accion=="huir":
+        if tirada_huida is not None:
+            tirada = tirada_huida
+        else:
+            from random import randint
+            tirada = randint(1, 100)
+        if utils.comprobar_probabilidad(monstruo["huida"], tirada):
+            combate["huida_exitosa"] = True
+    elif accion=="atacar":
+        if dano_jugador_manual is not None:
+            dano_jugador = dano_jugador_manual
+        else:
+            dano_jugador = calcular_dano_jugador(jugador, monstruo)
+        monstruo["vida"] -= dano_jugador
+        combate["dano_jugador_recibido"] = dano_jugador
+    elif accion=="calmarse":
+        combate["cordura_cambio"] = 15
+    elif accion=="usar_item":
+        jugador.usar_item(jugador, objeto)
+    else:
+        None
+    if monstruo["vida"] > 0 and combate["huida_exitosa"]==False:
+        if accion=="calmarse":
+            if dano_monstruo_manual is not None:
+                dano_monstruo = dano_monstruo_manual / 2
+                combate["dano_monstruo_recibido"] = dano_monstruo
+            else:
+                dano_monstruo = calcular_dano_monstruo(monstruo) / 2
+                combate["dano_monstruo_recibido"] = dano_monstruo
+        else:
+            if dano_monstruo_manual is not None:
+                dano_monstruo = dano_monstruo_manual
+                combate["dano_monstruo_recibido"] = dano_monstruo
+            else:
+                dano_monstruo = calcular_dano_monstruo(monstruo)
+                combate["dano_monstruo_recibido"] = dano_monstruo
+    else:
+        combate["monstruo_derrotado"] = True
+    return combate
